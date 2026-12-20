@@ -1,0 +1,10 @@
+name = "ayf-ai-gateway"
+main = "worker.js"
+compatibility_date = "2026-12-21"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+# Set ALLOWED_ORIGIN in Cloudflare Worker Settings > Variables.
+
+# Optional but recommended: add a Rate Limiting binding named AI_LIMITER
+# in Cloudflare Dashboard > Worker > Settings > Bindings.
