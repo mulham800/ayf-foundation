@@ -196,14 +196,24 @@ export default {
     }
 
     if (!upstream.ok) {
-      const status = upstream.status === 429 ? 429 : 502;
+  const errorMessage = String(
+    result?.error?.message || "Unknown Gemini API error"
+  );
 
-      return json({
-        error: upstream.status === 429
-          ? "وصلت الخدمة إلى حد الاستخدام المؤقت. حاول لاحقاً."
-          : "تعذر على خدمة الذكاء الاصطناعي معالجة الطلب. تحقق من إعدادات المفتاح والنموذج."
-      }, status, allowed);
+  console.error("GEMINI API ERROR:", {
+    status: upstream.status,
+    message: errorMessage
+  });
+
+  return json({
+    ok: false,
+    error: "Gemini API Error",
+    diagnostic: {
+      status: upstream.status,
+      message: errorMessage
     }
+  }, 502, allowed);
+}
 
     const parts =
       result &&
